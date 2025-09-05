@@ -1,25 +1,25 @@
 --liquibase formatted sql
 
---changeset daniel:6
+--changeset daniel:7
 CREATE TABLE orders (
     date DATE NOT NULL,
     time TIME NOT NULL,
-    orderID BIGINT PRIMARY KEY,
-    cardID VARCHAR(19),
-    totalPrice FLOAT NOT NULL CHECK (totalPrice >= 0),
+    order_id BIGINT PRIMARY KEY,
+    card_id VARCHAR(19),
+    total_price FLOAT NOT NULL CHECK (total_price >= 0),
     phone INT,
-    FOREIGN KEY (cardID) REFERENCES card (cardID),
+    FOREIGN KEY (card_id) REFERENCES card (card_id),
     FOREIGN KEY (phone) REFERENCES registration (phone)
 );
 --rollback DROP TABLE orders;
 
---changeset daniel:7
+--changeset daniel:8
 CREATE TABLE order_items (
-    orderID BIGINT NOT NULL,
+    order_id BIGINT NOT NULL,
     item VARCHAR(32) NOT NULL,
-    staffID VARCHAR(32) NOT NULL,
-    FOREIGN KEY (orderID) REFERENCES orders (orderID),
+    staff_id VARCHAR(32) NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES orders (order_id),
     FOREIGN KEY (item) REFERENCES menu (item),
-    FOREIGN KEY (staffID) REFERENCES staff (staffID)
+    FOREIGN KEY (staff_id) REFERENCES staff (staff_id)
 );
 --rollback DROP TABLE order_items;
