@@ -1,0 +1,40 @@
+# .github/workflows/ci-merge-request.yml
+name: Merge Request CI
+
+# Trigger:
+# - Runs when a pull request targets the `main` branch
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  integration-test-infra:
+    name: 🧪 Integration & Liquibase CI Tests
+    runs-on: ubuntu-latest
+
+    # Service containers to run with `container-job`
+    services:
+      postgres:
+        image: postgres
+        env:
+          POSTGRES_PASSWORD: postgres
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+    steps:
+      - name: ⬇️ Checkout Code
+        uses: actions/checkout@v4
+
+      - name: 🧱 Apply Liquibase Changes to Postgres
+        uses: liquibase-github-actions/update@v4.31.1
+        with: 
+          url: jdbc:postgresql://postgres:5432/postgres
+          username: postgres
+          password: postgres
+          changelogFile: dev.changelog-master.xml

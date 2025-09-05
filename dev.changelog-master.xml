@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                        http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+    <!-- This is the master changelog that includes other changelog files -->
+
+    <!-- Include all db changelog file -->
+    <includeAll path="changelogs/schema/" relativeToChangelogFile="true" />
+    <includeAll path="changelogs/seed/" relativeToChangelogFile="true" />
+    <include file="changelogs/checks/check.changelog.master.xml" relativeToChangelogFile=" true" />
+    <!-- <includeAll path=" views/" relativeToChangelogFile=" true" /> -->
+
+</databaseChangeLog>
